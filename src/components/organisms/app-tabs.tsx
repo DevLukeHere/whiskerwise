@@ -7,12 +7,18 @@ import { Colors } from '@/theme';
 // Swap the Android `src` for a Material `drawable` once those resources exist.
 const homeIcon = Platform.select({
   ios: { sf: 'house' as const },
-  default: { src: require('@/assets/images/tabIcons/home.png'), renderingMode: 'template' as const },
+  default: {
+    src: require('@/assets/images/tabIcons/home.png'),
+    renderingMode: 'template' as const,
+  },
 });
 
 const exploreIcon = Platform.select({
   ios: { sf: 'safari' as const },
-  default: { src: require('@/assets/images/tabIcons/explore.png'), renderingMode: 'template' as const },
+  default: {
+    src: require('@/assets/images/tabIcons/explore.png'),
+    renderingMode: 'template' as const,
+  },
 });
 
 export default function AppTabs() {
@@ -23,7 +29,8 @@ export default function AppTabs() {
     <NativeTabs
       backgroundColor={colors.background}
       indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
+      labelStyle={{ selected: { color: colors.text } }}
+    >
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon {...homeIcon} />

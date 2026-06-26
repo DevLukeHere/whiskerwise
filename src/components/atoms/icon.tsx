@@ -25,5 +25,12 @@ export function Icon({
   ...rest
 }: IconProps) {
   const theme = useTheme();
-  return <Glyph color={color ?? theme[themeColor ?? 'text']} size={size} strokeWidth={strokeWidth} {...rest} />;
+  return (
+    <Glyph
+      color={color ?? theme[themeColor ?? 'text']}
+      size={size}
+      strokeWidth={strokeWidth}
+      {...rest}
+    />
+  );
 }
