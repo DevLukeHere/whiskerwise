@@ -4,6 +4,18 @@ import * as Crypto from 'expo-crypto';
 
 import { supabase } from './supabase';
 
+export async function signUpWithEmail(email: string, password: string) {
+  const { data, error } = await supabase.auth.signUp({ email, password });
+  if (error) throw error;
+  return data;
+}
+
+export async function signInWithEmail(email: string, password: string) {
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+  return data;
+}
+
 let googleConfigured = false;
 
 /** Configure Google Sign-In once. Web client id is what Supabase verifies against. */
