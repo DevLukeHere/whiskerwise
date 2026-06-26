@@ -31,6 +31,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
+    "oxlint": "^1.71.0",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -38,7 +39,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
   },
   "private": true
 }
